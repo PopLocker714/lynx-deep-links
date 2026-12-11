@@ -1,0 +1,9 @@
+{
+    "name": "lynx-sqlite-release",
+    "private": true,
+    "type": "module",
+    "dependencies": {
+        "@actions/core": "3.0.1",
+        "libnpmpublish": "12.0.1"
+    }
+}

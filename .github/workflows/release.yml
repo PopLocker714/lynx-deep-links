@@ -1,0 +1,74 @@
+name: Release candidate
+
+on:
+    workflow_dispatch:
+        inputs:
+            stage:
+                description: Prepare an archive or publish it to npm with the next tag
+                type: choice
+                options: [prepare, publish]
+                required: true
+            sha256:
+                description: SHA-256 of the archive accepted in QA
+                type: string
+                required: true
+
+permissions:
+    contents: read
+
+concurrency: deep-links-npm-release
+
+jobs:
+    prepare:
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-24.04
+        steps:
+            - uses: actions/checkout@v6
+            - uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: 1.4.0
+            - run: bun install --frozen-lockfile
+            - run: bun run check
+            - run: bun audit
+            - run: bun run build
+            - name: Verify the QA archive
+              env:
+                  EXPECTED_SHA256: ${{ inputs.sha256 }}
+              run: |
+                  set -euo pipefail
+                  [[ "$EXPECTED_SHA256" =~ ^[0-9a-f]{64}$ ]]
+                  bun pm pack --destination artifacts
+                  mv artifacts/*.tgz artifacts/package.tgz
+                  printf '%s  artifacts/package.tgz\n' "$EXPECTED_SHA256" | sha256sum --check
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: deep-links-release-candidate
+                  path: artifacts/package.tgz
+                  if-no-files-found: error
+
+    publish:
+        if: inputs.stage == 'publish'
+        needs: prepare
+        runs-on: ubuntu-24.04
+        environment: npm-release
+        permissions:
+            contents: read
+            id-token: write
+        steps:
+            - uses: actions/checkout@v6
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: '24.19.0'
+            - uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: 1.4.0
+            - run: bun install --cwd .github/release --frozen-lockfile
+            - run: bun audit --cwd .github/release
+            - uses: actions/download-artifact@v4
+              with:
+                  name: deep-links-release-candidate
+                  path: artifacts
+            - name: Publish the verified archive with OIDC
+              env:
+                  EXPECTED_SHA256: ${{ inputs.sha256 }}
+              run: node .github/release/publish.mjs artifacts/package.tgz

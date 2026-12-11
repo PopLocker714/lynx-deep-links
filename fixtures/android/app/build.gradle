@@ -25,6 +25,14 @@ android {
         buildConfig true
     }
 
+    buildTypes {
+        release {
+            minifyEnabled true
+            signingConfig signingConfigs.debug
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11
@@ -36,6 +44,7 @@ android {
 dependencies {
     implementation project(':deep-links')
     implementation 'org.lynxsdk.lynx:lynx:4.2.0'
+    implementation 'com.google.code.gson:gson:2.13.2'
     compileOnly 'androidx.annotation:annotation:1.1.0'
     testImplementation 'junit:junit:4.13.2'
 }

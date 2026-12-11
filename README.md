@@ -8,15 +8,18 @@ The host validates the URL and chooses which route receives it.
 | Android | Register the module through Lynx autolink or on the view builder. Forward accepted launch and warm intents to the inbox. |
 | iOS | Install the pod and register the module on the view config. Forward accepted URLs from your app or scene delegate. |
 
+The candidate was tested with Lynx 4.2.0 and with Sparkling 2.1.0-rc.36
+(Lynx 3.9.0) on Android 17 and the iOS 27 Simulator. Universal Links on
+physical iPhone and the minimum Android and iOS versions are still unverified.
+
 [Русская версия](README.ru.md)
 
 ## Install
 
-Install the local release candidate archive in the Lynx project and rebuild its
-native host.
+Install the release candidate in the Lynx project and rebuild its native host.
 
 ```bash
-bun add --exact ./lynx-lab-deep-links-0.1.0-rc.1.tgz
+bun add --exact @lynx-lab/deep-links@0.1.0-rc.1
 ```
 
 In the Android host, pass an accepted URL to

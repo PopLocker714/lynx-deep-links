@@ -3,6 +3,10 @@
     "version": "0.1.0-rc.1",
     "description": "Receive incoming links in Lynx applications",
     "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/PopLocker714/lynx-deep-links"
+    },
     "type": "module",
     "exports": {
         ".": {
