@@ -1,0 +1,27 @@
+platform :ios, '15.1'
+source 'https://cdn.cocoapods.org/'
+source 'https://github.com/lynx-family/Specs.git'
+
+use_frameworks! :linkage => :static
+
+target 'DeepLinksQA' do
+  pod 'Lynx', '4.2.0', :subspecs => ['Framework', 'ReleaseResource']
+  pod 'PrimJS', '4.2.1', :subspecs => ['quickjs', 'napi']
+  pod 'LynxDeepLinks', :path => '../../ios'
+end
+
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      deployment_target = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+      if deployment_target && Gem::Version.new(deployment_target) < Gem::Version.new('15.0')
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      end
+      if target.name == 'Lynx'
+        # Lynx 4.2.0 emits these diagnostics with the Xcode 27 toolchain.
+        config.build_settings['OTHER_CFLAGS'] = '$(inherited) -Wno-error=deprecated-declarations -Wno-error=deprecated-implementations'
+        config.build_settings['OTHER_CPLUSPLUSFLAGS'] = '$(inherited) -Wno-error=c99-designator -Wno-error=unused-result'
+      end
+    end
+  end
+end

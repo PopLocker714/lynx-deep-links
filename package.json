@@ -1,0 +1,33 @@
+{
+    "name": "@lynx-lab/deep-links",
+    "version": "0.1.0-rc.1",
+    "description": "Receive incoming links in Lynx applications",
+    "license": "MIT",
+    "type": "module",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist",
+        "android/build.gradle.kts",
+        "android/consumer-rules.pro",
+        "android/src/main",
+        "ios",
+        "lynx.lib.json",
+        "README.md",
+        "README.ru.md",
+        "LICENSE"
+    ],
+    "scripts": {
+        "build": "tsc",
+        "prepack": "bun run build",
+        "check": "biome check . && tsc --noEmit && bun test"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "2.5.9",
+        "typescript": "5.9.3"
+    }
+}

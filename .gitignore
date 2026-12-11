@@ -1,0 +1,11 @@
+node_modules/
+dist/
+artifacts/
+.gradle/
+build/
+local.properties
+Pods/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.lynx.bundle

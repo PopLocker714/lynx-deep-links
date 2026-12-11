@@ -1,0 +1,6 @@
+{
+    "platforms": {
+        "android": { "packageName": "dev.lynxlab.deeplinks", "sourceDir": "android" },
+        "ios": { "sourceDir": "ios", "podspecPath": "ios/LynxDeepLinks.podspec" }
+    }
+}
