@@ -9,8 +9,9 @@ The host validates the URL and chooses which route receives it.
 | iOS | Install the pod and register the module on the view config. Forward accepted URLs from your app or scene delegate. |
 
 The candidate was tested with Lynx 4.2.0 and with Sparkling 2.1.0-rc.36
-(Lynx 3.9.0) on Android 17 and the iOS 27 Simulator. Universal Links on
-physical iPhone and the minimum Android and iOS versions are still unverified.
+(Lynx 3.9.0) on Android 17 and the iOS 27 Simulator. Cold and warm Universal
+Links also passed a manual test on iPhone 11 with iOS 18.4.1 and Lynx 4.2.0.
+The minimum Android and iOS versions are still unverified.
 
 [Русская версия](README.ru.md)
 
